@@ -1,13 +1,13 @@
 # Translate the selection and show the result right in PopClip, with a choice of services.
 # Code: translate.js. Install: double-click this folder in Finder.
-name: 翻译
+name: Instant Translate
 identifier: com.isjiajia01.popclip.multi-translate
 description: Translate the selection in place with Google, DeepL, Azure, Baidu, Youdao, Tencent, an LLM and more.
 icon: symbol:character.bubble
 popclipVersion: 6373
 entitlements: [network]
 action:
-  title: 翻译
+  title: Instant Translate
   requirements: [text]
   javaScriptFile: translate.js
 options:

@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { createHash, createHmac, randomInt } from "node:crypto";
 import assert from "node:assert/strict";
 
-const SOURCE = readFileSync(new URL("../Translate.popclipext/translate.js", import.meta.url), "utf8");
+const SOURCE = readFileSync(new URL("../InstantTranslate.popclipext/translate.js", import.meta.url), "utf8");
 const live = process.argv.includes("--live");
 
 function makeAxios(log, mock) {
