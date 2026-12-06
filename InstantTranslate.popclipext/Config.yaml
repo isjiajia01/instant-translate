@@ -80,7 +80,7 @@ options:
     defaultValue: false
     icon: symbol:doc.on.doc
   - identifier: fallback
-    label: { en: On errors, retry with Google / MyMemory, zh-hans: 出错时改用免费的 Google / MyMemory }
+    label: { en: "On errors, retry with Google / MyMemory", zh-hans: "出错时改用免费的 Google / MyMemory" }
     type: boolean
     defaultValue: true
     icon: symbol:arrow.triangle.2.circlepath
