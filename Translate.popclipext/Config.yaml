@@ -1,0 +1,115 @@
+# Translate the selection and show the result right in PopClip, with a choice of services.
+# Code: translate.js. Install: double-click this folder in Finder.
+name: 翻译
+identifier: com.isjiajia01.popclip.multi-translate
+description: Translate the selection in place with Google, DeepL, Azure, Baidu, Youdao, Tencent, an LLM and more.
+icon: symbol:character.bubble
+popclipVersion: 6373
+entitlements: [network]
+action:
+  title: 翻译
+  requirements: [text]
+  javaScriptFile: translate.js
+options:
+  - identifier: provider
+    label: 翻译服务
+    type: multiple
+    values: [google, mymemory, deepl, azure, googlecloud, baidu, youdao, tencent, caiyun, niutrans, libre, openai, deepseek, gemini, claude]
+    valueLabels:
+      - Google 翻译（免费，无需 key）
+      - MyMemory（免费，无需 key）
+      - DeepL
+      - Microsoft Azure Translator
+      - Google Cloud Translation
+      - 百度翻译
+      - 有道智云
+      - 腾讯云机器翻译
+      - 彩云小译（仅中/英/日）
+      - 小牛翻译
+      - LibreTranslate
+      - OpenAI 兼容接口（OpenAI、OpenRouter、Ollama、通义、智谱、Kimi…）
+      - DeepSeek
+      - Google Gemini
+      - Anthropic Claude
+    defaultValue: google
+  - identifier: target
+    label: 目标语言
+    type: multiple
+    values: [zh-Hans, zh-Hant, en, da, de, fr, es, it, pt, nl, sv, nb, fi, pl, ru, uk, ja, ko, ar, tr]
+    valueLabels: [简体中文, 繁體中文, English, Dansk, Deutsch, Français, Español, Italiano, Português, Nederlands, Svenska, Norsk, Suomi, Polski, Русский, Українська, 日本語, 한국어, العربية, Türkçe]
+    defaultValue: zh-Hans
+  - identifier: source
+    label: 源语言
+    type: multiple
+    values: [auto, da, en, de, fr, es, it, pt, nl, sv, nb, fi, pl, ru, uk, ja, ko, ar, tr, zh-Hans, zh-Hant]
+    valueLabels: [自动检测, Dansk, English, Deutsch, Français, Español, Italiano, Português, Nederlands, Svenska, Norsk, Suomi, Polski, Русский, Українська, 日本語, 한국어, العربية, Türkçe, 简体中文, 繁體中文]
+    defaultValue: auto
+  - identifier: alternate
+    label: 选中的已是目标语言时改译为
+    type: multiple
+    values: [en, da, zh-Hans, de, fr, ja]
+    valueLabels: [English, Dansk, 简体中文, Deutsch, Français, 日本語]
+    allowNone: true
+    defaultValue: en
+  - identifier: fallback
+    label: 出错时改用免费的 Google / MyMemory
+    type: boolean
+    defaultValue: true
+  - identifier: long
+    label: 长译文（超过气泡的 160 字）
+    type: multiple
+    values: [large, compact]
+    valueLabels: [全屏大字显示, 气泡里截断显示]
+    defaultValue: large
+  - identifier: copy
+    label: 同时复制译文
+    type: boolean
+    defaultValue: false
+
+  - { identifier: h_deepl, label: DeepL, type: heading }
+  - identifier: deepl_key
+    label: API key
+    description: "Free 版 key 以 :fx 结尾，会自动用 api-free 地址。[获取](https://www.deepl.com/your-account/keys)"
+    type: secret
+
+  - { identifier: h_azure, label: Microsoft Azure Translator, type: heading }
+  - { identifier: azure_key, label: Key, type: secret, description: "Azure 门户 → Translator 资源 → Keys and Endpoint。F0 免费档按月给额度。" }
+  - { identifier: azure_region, label: 区域（Location），全局资源可留空, type: string }
+
+  - { identifier: h_gcloud, label: Google Cloud Translation, type: heading }
+  - { identifier: gcloud_key, label: API key, type: secret, description: "Google Cloud 控制台启用 Cloud Translation API 后创建的 API key。" }
+
+  - { identifier: h_baidu, label: 百度翻译, type: heading }
+  - { identifier: baidu_appid, label: APP ID, type: string, description: "[百度翻译开放平台](https://fanyi-api.baidu.com/manage/developer)" }
+  - { identifier: baidu_key, label: 密钥, type: secret }
+
+  - { identifier: h_youdao, label: 有道智云, type: heading }
+  - { identifier: youdao_appkey, label: 应用 ID, type: string, description: "[有道智云控制台](https://ai.youdao.com/console/)，应用需绑定「文本翻译」服务。" }
+  - { identifier: youdao_secret, label: 应用密钥, type: secret }
+
+  - { identifier: h_tencent, label: 腾讯云机器翻译, type: heading }
+  - { identifier: tencent_id, label: SecretId, type: string, description: "[访问管理 → API 密钥](https://console.cloud.tencent.com/cam/capi)。不支持丹麦语。" }
+  - { identifier: tencent_key, label: SecretKey, type: secret }
+  - { identifier: tencent_region, label: 地域, type: string, defaultValue: ap-guangzhou }
+
+  - { identifier: h_caiyun, label: 彩云小译, type: heading }
+  - { identifier: caiyun_token, label: Token, type: secret }
+
+  - { identifier: h_niutrans, label: 小牛翻译, type: heading }
+  - { identifier: niutrans_key, label: API key, type: secret }
+
+  - { identifier: h_libre, label: LibreTranslate, type: heading }
+  - { identifier: libre_url, label: 服务地址, type: string, defaultValue: "https://libretranslate.com" }
+  - { identifier: libre_key, label: API key（自建服务可留空）, type: secret }
+
+  - { identifier: h_mymemory, label: MyMemory, type: heading }
+  - { identifier: mymemory_email, label: 邮箱（可选，填了每日免费额度更高）, type: string }
+
+  - { identifier: h_llm, label: 大模型（OpenAI 兼容 / DeepSeek / Gemini / Claude）, type: heading }
+  - { identifier: openai_url, label: OpenAI 兼容接口地址, type: string, defaultValue: "https://api.openai.com/v1", description: "填到 /v1 为止，例如 https://openrouter.ai/api/v1 、http://localhost:11434/v1 。" }
+  - { identifier: openai_key, label: OpenAI 兼容接口 key, type: secret }
+  - { identifier: deepseek_key, label: DeepSeek key, type: secret }
+  - { identifier: gemini_key, label: Gemini key, type: secret }
+  - { identifier: claude_key, label: Claude key, type: secret }
+  - { identifier: llm_model, label: 模型（留空用默认）, type: string, description: "默认：OpenAI gpt-4.1-mini，DeepSeek deepseek-chat，Gemini gemini-2.5-flash，Claude claude-haiku-5-5。" }
+  - { identifier: llm_prompt, label: 额外要求（可选）, type: string, multiline: true, description: "例如：单词时给出词性和一句释义。" }
